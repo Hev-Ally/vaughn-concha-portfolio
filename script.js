@@ -111,3 +111,58 @@ posterPreviewClose.addEventListener('click', () => posterPreview.close());
 posterPreview.addEventListener('click', (event) => {
   if (event.target === posterPreview) posterPreview.close();
 });
+
+const posterTrack = document.querySelector('#poster-track');
+if (posterTrack) {
+  const posterSlides = [...posterTrack.querySelectorAll('.poster-slide')];
+  const posterCount = document.querySelector('#poster-count');
+  const previousPoster = document.querySelector('#poster-previous');
+  const nextPoster = document.querySelector('#poster-next');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activePosterIndex = 0;
+  let posterScrollFrame = 0;
+
+  function setActivePoster(index) {
+    activePosterIndex = index;
+    posterSlides.forEach((slide, slideIndex) => {
+      slide.classList.toggle('is-active', slideIndex === index);
+    });
+    posterCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(posterSlides.length).padStart(2, '0')}`;
+  }
+
+  function updateActivePoster() {
+    posterScrollFrame = 0;
+    const trackCenter = posterTrack.getBoundingClientRect().left + posterTrack.clientWidth / 2;
+    let nearestIndex = 0;
+    let nearestDistance = Infinity;
+
+    posterSlides.forEach((slide, index) => {
+      const bounds = slide.getBoundingClientRect();
+      const distance = Math.abs(bounds.left + bounds.width / 2 - trackCenter);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = index;
+      }
+    });
+
+    setActivePoster(nearestIndex);
+  }
+
+  function stepPoster(direction) {
+    const nextIndex = (activePosterIndex + direction + posterSlides.length) % posterSlides.length;
+    posterSlides[nextIndex].scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+    setActivePoster(nextIndex);
+  }
+
+  posterTrack.addEventListener('scroll', () => {
+    if (posterScrollFrame) return;
+    posterScrollFrame = window.requestAnimationFrame(updateActivePoster);
+  }, { passive: true });
+  previousPoster.addEventListener('click', () => stepPoster(-1));
+  nextPoster.addEventListener('click', () => stepPoster(1));
+  setActivePoster(0);
+}

@@ -2,7 +2,7 @@ const wall = document.querySelector('#poster-wall');
 
 if (wall) {
   const files = ['adobo.jpg', 'lebuddah.jpg', 'oil price hike.jpg', 'pax silica.jpg'];
-  const sources = files.map((file) => `./assets/posters/${encodeURIComponent(file)}`);
+  const sources = files.map((file) => `./assets/optimized/posters/${encodeURIComponent(file)}`);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const posters = [];
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));

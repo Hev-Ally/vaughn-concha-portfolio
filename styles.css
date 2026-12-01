@@ -571,16 +571,15 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 .project-group-heading .eyebrow { flex: 0 0 auto; margin: 0; color: #fe0149; }
 .project-group-heading h3 { margin: 0; color: #1e1e1e; font-family: var(--display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.02em; }
 .mockup-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.poster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mockup-grid .work-card-large { margin-top: 0; }
 .mockup-grid .project-image img { aspect-ratio: 4 / 3; }
 
 @media (max-width: 1100px) {
-  .mockup-grid, .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mockup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 650px) {
-  .mockup-grid, .poster-grid { grid-template-columns: 1fr; }
+  .mockup-grid { grid-template-columns: 1fr; }
   .work-groups { gap: 42px; margin-top: 34px; }
   .project-group-heading { align-items: flex-start; gap: 9px; }
   .project-group-heading h3 { font-size: 25px; }
@@ -597,3 +596,117 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 .poster-preview-close { position: absolute; top: 13px; right: 15px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid #575757; padding: 8px 11px; background: transparent; color: #fefefe; cursor: pointer; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
 .poster-preview-close span { color: var(--accent); font-size: 19px; line-height: .7; }
 .poster-preview-close:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Keep the standalone showcase contained inside the portfolio's 3D section. */
+.jersey-viewer-frame { display: block; width: 100%; height: 100%; border: 0; background: #a9ccdc; }
+
+/* Compact product branding into three balanced cards with a subtle lead project. */
+.work-section .mockup-grid { grid-template-columns: 1.12fr 1fr 1fr; grid-template-rows: auto; align-items: start; gap: 18px; }
+.work-section .mockup-grid .work-card-featured { grid-row: auto; border-top: 2px solid var(--accent); padding-top: 8px; }
+.work-section .mockup-grid .project-image img { aspect-ratio: 4 / 3; max-height: 300px; object-fit: cover; }
+.work-section .mockup-grid .work-card:not(.work-card-featured) .work-description { display: none; }
+.work-section .mockup-grid .work-caption { margin-top: 11px; }
+.work-section .mockup-grid .work-caption h3 { font-size: 15px; }
+
+/* Turn the jersey photos into a small editorial feature with an optional gallery. */
+.editorial-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 24px; }
+.editorial-feature-grid .editorial-card-featured { grid-column: 1 / -1; }
+.editorial-feature-grid .editorial-card-featured img { aspect-ratio: 2.05 / 1; object-position: center 42%; }
+.editorial-more { margin-top: 28px; border-top: 1px solid #484848; border-bottom: 1px solid #484848; }
+.editorial-more summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 2px; color: #fefefe; cursor: pointer; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; list-style: none; }
+.editorial-more summary::-webkit-details-marker { display: none; }
+.editorial-more summary span { color: var(--accent); font-size: 19px; line-height: 1; transition: transform 180ms ease; }
+.editorial-more[open] summary span { transform: rotate(45deg); }
+.editorial-more-grid { margin: 4px 0 24px; }
+
+@media (max-width: 650px) {
+  .mockup-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 30px; }
+  .mockup-grid .work-card-featured { grid-row: auto; }
+  .mockup-grid .work-card-featured .project-image img { aspect-ratio: 4 / 3; }
+  .editorial-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  .editorial-feature-grid .editorial-card-featured { grid-column: 1 / -1; }
+  .editorial-feature-grid .editorial-card-featured img { aspect-ratio: 4 / 3; }
+  .editorial-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+}
+
+/* Swipeable poster rail: focus one artwork and softly blur its neighbors. */
+.poster-carousel { position: relative; width: 100%; min-width: 0; max-width: 100%; overflow: hidden; }
+.poster-track { display: flex; width: 100%; min-width: 0; align-items: stretch; gap: 18px; overflow-x: auto; padding: 16px max(20px, calc((100% - 420px) / 2)) 26px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.poster-track::-webkit-scrollbar { display: none; }
+.poster-slide { flex: 0 0 min(66vw, 420px); scroll-snap-align: center; scroll-snap-stop: always; filter: blur(2px); opacity: .5; transform: scale(.96); transition: filter 380ms ease, opacity 380ms ease, transform 380ms ease; }
+.poster-track .poster-slide:not(.is-active) { filter: blur(2px); opacity: .5; transform: scale(.96); }
+.poster-track .poster-slide.is-active { filter: blur(0); opacity: 1; transform: scale(1); }
+.poster-slide .poster-project-image img { aspect-ratio: 3 / 4; max-height: 560px; object-fit: contain; }
+.poster-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.poster-step { display: inline-flex; min-width: 88px; height: 42px; align-items: center; justify-content: center; gap: 8px; border: 1px solid #1e1e1e; padding: 0 12px; background: #1e1e1e; color: #fff; box-shadow: 0 4px 12px rgb(0 0 0 / 18%); font-size: 10px; font-weight: 700; letter-spacing: .08em; cursor: pointer; transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease; }
+.poster-step > span:first-child { color: #d2ff00; font-size: 17px; line-height: 1; }
+.poster-step:hover { transform: translateY(-2px); border-color: #fe0149; background: #fe0149; color: #fff; }
+.poster-step:hover > span:first-child { color: #fff; }
+.poster-step:focus-visible { outline: 3px solid #fe0149; outline-offset: 3px; }
+.poster-step:disabled { opacity: .55; cursor: not-allowed; }
+.poster-count, .poster-swipe-hint { color: #4a4a4a; font-family: var(--mono); font-size: 9px; letter-spacing: .1em; }
+.poster-count { min-width: 48px; text-align: center; }
+.poster-swipe-hint { margin-left: 12px; }
+.poster-track:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.poster-open { position: relative; }
+.poster-open::after { position: absolute; right: 12px; bottom: 12px; border: 1px solid #d2ff00; padding: 7px 9px; transform: translateY(4px); background: #1e1e1e; color: #fff; content: 'VIEW POSTER'; font-family: var(--mono); font-size: 8px; letter-spacing: .1em; opacity: 0; transition: opacity 180ms ease, transform 180ms ease; }
+.poster-track .poster-slide.is-active .poster-open::after,
+.poster-open:hover::after,
+.poster-open:focus-visible::after { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 650px) {
+  .poster-track { gap: 14px; padding-inline: max(20px, calc((100% - min(84vw, 420px)) / 2)); }
+  .poster-slide { flex-basis: min(84vw, 420px); }
+  .poster-slide .poster-project-image img { max-height: 480px; }
+  .poster-swipe-hint { display: none; }
+  .poster-step { min-width: 44px; width: 44px; height: 42px; padding: 0; }
+  .poster-step > span:last-child { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-track { scroll-behavior: auto; }
+  .poster-slide, .poster-step { transition: none; }
+}
+
+/* Reduce Page 1's vertical footprint and keep its lead image in proportion. */
+.work-section { padding-block: 78px; }
+.work-section .wrap { width: min(1120px, calc(100% - 88px)); }
+.work-section .section-heading { margin-bottom: 28px; }
+.work-section .section-heading h2 { font-size: clamp(40px, 5.3vw, 62px); }
+.work-section .work-groups, .work-section .project-group { width: 100%; min-width: 0; }
+.work-section .work-groups { gap: 38px; margin-top: 28px; }
+.work-section .project-group-heading { margin-bottom: 18px; padding-bottom: 10px; }
+.work-section .mockup-grid { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.work-section .mockup-grid > * { min-width: 0; }
+.work-section .mockup-grid .work-card-featured .project-image img { aspect-ratio: 4 / 3; }
+.work-section .mockup-grid .work-card:not(.work-card-featured) .work-description { display: none; }
+.work-section .poster-slide { flex-basis: min(66vw, 420px); }
+.work-section .poster-slide .poster-project-image img { max-height: 520px; }
+.work-section .poster-slide .work-caption,
+.work-section .poster-slide .work-description { transition: opacity 280ms ease; }
+.work-section .poster-track .poster-slide:not(.is-active) .work-caption,
+.work-section .poster-track .poster-slide:not(.is-active) .work-description { opacity: 0; }
+
+@media (max-width: 900px) {
+  .work-section .wrap { width: calc(100% - 56px); }
+  .work-section .mockup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .work-section { padding-block: 58px; }
+  .work-section .wrap { width: calc(100% - 36px); }
+  .work-section .section-heading { margin-bottom: 24px; }
+  .work-section .work-groups { gap: 30px; margin-top: 22px; }
+  .work-section .project-group-heading { margin-bottom: 14px; }
+  .work-section .mockup-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-section .poster-slide { flex-basis: min(84vw, 420px); }
+  .work-section .poster-slide .poster-project-image img { max-height: 480px; }
+}
+
+@media (max-width: 370px) {
+  .work-section .wrap { width: calc(100% - 30px); }
+}
+
+@media (max-width: 650px) {
+  .work-section .mockup-grid { grid-template-columns: 1fr; }
+}
