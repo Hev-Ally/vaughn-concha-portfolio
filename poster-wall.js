@@ -1,7 +1,7 @@
 const wall = document.querySelector('#poster-wall');
 
 if (wall) {
-  const files = ['adobo.jpg', 'lebuddah.jpg', 'oil price hike.jpg', 'pax silica.jpg'];
+  const files = ['adobo.jpg', 'The King.jpg', 'oil price hike.jpg', 'pax silica.jpg'];
   const sources = files.map((file) => `./assets/optimized/posters/${encodeURIComponent(file)}`);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const posters = [];
